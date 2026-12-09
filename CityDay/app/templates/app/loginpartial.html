@@ -1,0 +1,7 @@
+{% if user.is_authenticated %}
+<li>Здравствуйте, {{ user.username }}!</li>
+<li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="menu-logout" type="submit">Выйти</button></form></li>
+{% else %}
+<li><a href="{% url 'registration' %}">Регистрация</a></li>
+<li><a href="{% url 'login' %}">Вход</a></li>
+{% endif %}

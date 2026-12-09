@@ -1,0 +1,11 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<section class="account">
+    <h1>Регистрация пользователя</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ regform.as_p }}
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+</section>
+{% endblock %}

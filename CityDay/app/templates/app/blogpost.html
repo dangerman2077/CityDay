@@ -1,0 +1,34 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<article>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.posted|date:"d.m.Y H:i" }}{% if post.author %} · {{ post.author }}{% endif %}</p>
+    {% if post.image %}
+    <img class="post-image" src="{{ post.image.url }}" alt="Иллюстрация к статье «{{ post.title }}»">
+    {% endif %}
+    <p><strong>{{ post.description }}</strong></p>
+    {{ post.content|linebreaks }}
+</article>
+<a class="blog-back" href="{% url 'blog' %}">Назад</a>
+<section class="discussion">
+    <h2>Комментарии</h2>
+    {% if user.is_authenticated %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить комментарий</button>
+    </form>
+    {% else %}
+    <p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы добавить комментарий.</p>
+    {% endif %}
+    {% for comment in comments %}
+    <article class="comment">
+        <strong>{{ comment.author.username }}</strong>
+        <time datetime="{{ comment.date|date:'c' }}">{{ comment.date|date:"d.m.Y H:i" }}</time>
+        {{ comment.text|linebreaks }}
+    </article>
+    {% empty %}
+    <p>Комментариев пока нет.</p>
+    {% endfor %}
+</section>
+{% endblock %}

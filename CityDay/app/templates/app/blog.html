@@ -1,0 +1,16 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<section class="blog">
+    <h1>Блог</h1>
+    {% for post in posts %}
+    <article class="blog-entry">
+        <h2>{{ post.title }}</h2>
+        <time datetime="{{ post.posted|date:'c' }}">{{ post.posted|date:"d.m.Y H:i" }}</time>
+        <p>{{ post.description }}</p>
+        <a href="{{ post.get_absolute_url }}" aria-label="Читать далее: {{ post.title }}">Читать далее</a>
+    </article>
+    {% empty %}
+    <p>Пока нет статей.</p>
+    {% endfor %}
+</section>
+{% endblock %}

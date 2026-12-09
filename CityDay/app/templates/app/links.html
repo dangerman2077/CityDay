@@ -1,0 +1,28 @@
+{% extends "app/layout.html" %}
+{% block content %}
+{% load static %}
+<h1>{{ title }}</h1>
+<ul class="resource-list">
+    <li>
+        <a href="https://visitvolga.ru/" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/resources/visitvolga.png' %}" alt="Логотип: Туристический портал Чебоксар">
+            <strong>Туристический портал Чебоксар</strong>
+        </a>
+        <p>Маршруты для прогулок по городу и достопримечательности рядом с заливом.</p>
+    </li>
+    <li>
+        <a href="https://chnmuseum.ru/" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/resources/museum.png' %}" alt="Логотип: Чувашский национальный музей">
+            <strong>Чувашский национальный музей</strong>
+        </a>
+        <p>Выставки об истории и культуре Чувашии, адреса музеев и часы работы.</p>
+    </li>
+    <li>
+        <a href="https://www.artmuseum.ru/" target="_blank" rel="noopener noreferrer">
+            <img src="{% static 'app/content/resources/artmuseum.png' %}" alt="Логотип: Чувашский государственный художественный музей">
+            <strong>Чувашский государственный художественный музей</strong>
+        </a>
+        <p>Афиша художественных выставок для тех, кто планирует посещение музея.</p>
+    </li>
+</ul>
+{% endblock %}

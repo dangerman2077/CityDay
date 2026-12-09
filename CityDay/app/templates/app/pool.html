@@ -1,0 +1,56 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<article class="feedback">
+    {% if form %}
+    <h1>Обратная связь</h1>
+    <form method="post" action="{% url 'pool' %}">
+        {% csrf_token %}
+        {% for field in form %}
+        <fieldset class="feedback-field">
+            {% if field.name == 'rating' or field.name == 'sections' %}
+            <legend>{{ field.label }}{% if not field.field.required %} <small>(по желанию)</small>{% endif %}</legend>
+            {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <small>(по желанию)</small>{% endif %}</label>
+            {% endif %}
+            {% if field.help_text %}<p id="{{ field.auto_id }}_helptext" class="field-hint">{{ field.help_text }}</p>{% endif %}
+            {{ field }}
+            {{ field.errors }}
+        </fieldset>
+        {% endfor %}
+        <button type="submit" id="send_feedback">Отправить отзыв</button>
+    </form>
+    <script>
+        function highlightButton() {
+            $(this).css('color', '#ffdc70');
+        }
+
+        function restoreButton() {
+            $(this).css('color', '');
+        }
+
+        function highlightField() {
+            $(this).css('background-color', '#fff1bd');
+        }
+
+        function restoreField() {
+            $(this).css('background-color', '');
+        }
+
+        $('#send_feedback').on('mouseover', highlightButton).on('mouseout', restoreButton);
+        $('#id_name, #id_email, #id_navigation, #id_message')
+            .on('focus', highlightField)
+            .on('blur', restoreField);
+    </script>
+    {% else %}
+    <h1>Спасибо за отзыв!</h1>
+    <h2>Ваши ответы</h2>
+    <dl class="feedback-answers">
+        {% for label, value in data %}
+        <dt>{{ label }}</dt>
+        <dd>{{ value }}</dd>
+        {% endfor %}
+    </dl>
+    <a href="{% url 'pool' %}">Оставить ещё один отзыв</a>
+    {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+<div class="animated-title">Чувашия</div>
+            <h1 class="center-text">{{ title }}</h1>
+    <div class="photo-gallery">
+        <div class="photo-card"><img src="{% static 'app/content/images/pobeda.jpg' %}" alt="Памятник победы"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/zaliv.jpg' %}" alt="Театр"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/scene.jpg' %}" alt="Праздничная сцена"></div>
+
+        <div class="photo-card"><img src="{% static 'app/content/images/dance.jpg' %}" alt="Народные танцы"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/river.jpg' %}" alt="Жемчужина России"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/monyment.jpg' %}" alt="Монумент Матери"></div>
+
+        <div class="photo-card"><img src="{% static 'app/content/images/calut.jpg' %}" alt="Поздравление"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/best.jpg' %}" alt="Лучший город"></div>
+        <div class="photo-card"><img src="{% static 'app/content/images/map.jpg' %}" alt="Общее фото залива"></div>
+    </div>
+{% endblock %}

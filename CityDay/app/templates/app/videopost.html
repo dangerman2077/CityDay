@@ -1,0 +1,18 @@
+{% extends "app/layout.html" %}
+{% block content %}
+<h1>Видео</h1>
+<section class="city-video">
+    <h2>День города</h2>
+    <video controls playsinline preload="metadata" poster="{{ MEDIA_URL }}videos/City.jpg" aria-label="День города">
+        <source src="{{ MEDIA_URL }}videos/City.mp4" type="video/mp4">
+        <a href="{{ MEDIA_URL }}videos/City.mp4">Открыть ролик</a>
+    </video>
+</section>
+<section class="city-video">
+    <h2>День города — 2021</h2>
+    <video controls playsinline preload="metadata" poster="{{ MEDIA_URL }}videos/City2021.jpg" aria-label="День города — 2021">
+        <source src="{{ MEDIA_URL }}videos/City2021.mp4" type="video/mp4">
+        <a href="{{ MEDIA_URL }}videos/City2021.mp4">Открыть ролик</a>
+    </video>
+</section>
+{% endblock %}

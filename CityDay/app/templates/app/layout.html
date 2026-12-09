@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | День города</title>
+    <link rel="icon" href="{% static 'app/content/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'app/content/site.css' %}">
+    <script src="{% static 'app/scripts/jquery-1.10.2.js' %}"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="navbar-header" aria-label="Основное меню">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <img src="{% static 'app/content/logo.png' %}" width="32" height="32" alt="День города — на главную">
+        </a>
+        <ul class="menu">
+            <li><a href="{% url 'home' %}">О событии</a></li>
+            <li><a href="{% url 'info' %}">Программа и места</a></li>
+            <li><a href="{% url 'gallery' %}">Галерея</a></li>
+            <li><a href="{% url 'links' %}">Полезные ресурсы</a></li>
+            <li><a href="{% url 'pool' %}">Обратная связь</a></li>
+            <li><a href="{% url 'blog' %}">Блог</a></li>
+            <li><a href="{% url 'videopost' %}">Видео</a></li>
+            {% if user.is_superuser %}
+            <li><a href="{% url 'newpost' %}">Добавить статью</a></li>
+            {% endif %}
+        </ul>
+        <ul class="account-menu">
+            {% include "app/loginpartial.html" %}
+        </ul>
+    </nav>
+</header>
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
